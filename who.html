@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flower For You</title>
+
+  <!-- CSS BUNGA -->
+  <link rel="stylesheet"
+    href="https://rerofya.github.io/resources/flower.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #050508;
+      overflow: hidden;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* =========================
+       HALAMAN PEMBUKA
+    ========================= */
+
+    #intro {
+      position: fixed;
+      inset: 0;
+      background: #050508;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 9999;
+      padding: 20px;
+      transition: opacity 0.8s ease;
+    }
+
+    /* =========================
+       JENNIFER NEON
+    ========================= */
+
+    .jennifer-light {
+      font-size: clamp(2.8rem, 10vw, 5.5rem);
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .jennifer-light span {
+      display: inline-block;
+      color: #252535 !important;
+      -webkit-text-fill-color: #252535;
+      animation: jenniferNeon 2.4s ease-in-out infinite !important;
+      text-shadow: none;
+    }
+
+    @keyframes jenniferNeon {
+      0%, 15%, 100% {
+        color: #252535;
+        -webkit-text-fill-color: #252535;
+        text-shadow: none;
+      }
+
+      25%, 65% {
+        color: #ffffff;
+        -webkit-text-fill-color: #ffffff;
+        text-shadow:
+          0 0 8px #c084fc,
+          0 0 15px #a855f7,
+          0 0 30px #a855f7,
+          0 0 50px #7e22ce;
+      }
+    }
+
+    .jennifer-light span:nth-child(1) { animation-delay: 0s !important; }
+    .jennifer-light span:nth-child(2) { animation-delay: 0.2s !important; }
+    .jennifer-light span:nth-child(3) { animation-delay: 0.4s !important; }
+    .jennifer-light span:nth-child(4) { animation-delay: 0.6s !important; }
+    .jennifer-light span:nth-child(5) { animation-delay: 0.8s !important; }
+    .jennifer-light span:nth-child(6) { animation-delay: 1s !important; }
+    .jennifer-light span:nth-child(7) { animation-delay: 1.2s !important; }
+    .jennifer-light span:nth-child(8) { animation-delay: 1.4s !important; }
+
+    .description {
+      font-size: 1.1rem;
+      color: #b8e8ec;
+      margin-bottom: 32px;
+      letter-spacing: 0.5px;
+    }
+
+    /* TOMBOL */
+
+    #intro button {
+      padding: 14px 36px;
+      font-size: 1rem;
+      font-weight: bold;
+      color: #050508;
+      background: linear-gradient(45deg, #00fffa, #a7ffee);
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(0, 255, 250, 0.5);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    #intro button:hover {
+      transform: scale(1.06);
+      box-shadow: 0 0 35px rgba(0, 255, 250, 0.9);
+    }
+
+    /* =========================
+       PARTIKEL HATI
+    ========================= */
+
+    #particle-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 500;
+    }
+
+    /* =========================
+       PESAN
+    ========================= */
+
+    #message {
+      position: fixed;
+      top: 10%;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      width: 90%;
+      max-width: 500px;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 2s ease 2.5s;
+    }
+
+    #message.show {
+      opacity: 1;
+    }
+
+    #message h2 {
+      font-size: 1.5rem;
+      color: #a7ffee;
+      text-shadow: 0 0 15px rgba(107, 240, 255, 0.8);
+      margin-bottom: 8px;
+    }
+
+    #message p {
+      font-size: 1rem;
+      color: #e0f7fa;
+      text-shadow: 0 0 8px rgba(0, 0, 0, 0.8);
+    }
+
+    /* =========================
+       BUNGA
+    ========================= */
+
+    #flower-container {
+      position: relative;
+      z-index: 1;
+    }
+
+
+    /* ==================================
+       TAMBAHAN BARU: ROMANTIC POPUP
+    ================================== */
+
+    #surprise-trigger {
+      position: fixed;
+      bottom: 35px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2000;
+
+      padding: 13px 25px;
+      border: 1px solid #c084fc;
+      border-radius: 30px;
+
+      background: rgba(35, 10, 55, 0.9);
+      color: #f0d5ff;
+
+      font-size: 14px;
+      cursor: pointer;
+
+      box-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.6s;
+    }
+
+    #surprise-trigger.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    #surprise-trigger:hover {
+      box-shadow: 0 0 30px #a855f7;
+      background: #35104d;
+    }
+
+
+    /* OVERLAY POPUP */
+
+    #romantic-popup {
+      position: fixed;
+      inset: 0;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      padding: 20px;
+
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(8px);
+
+      z-index: 10000;
+
+      opacity: 0;
+      visibility: hidden;
+
+      transition: 0.5s;
+    }
+
+    #romantic-popup.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+
+    /* KOTAK POPUP */
+
+    .romantic-card {
+      position: relative;
+
+      width: 100%;
+      max-width: 390px;
+
+      padding: 35px 25px;
+
+      text-align: center;
+
+      background: linear-gradient(
+        145deg,
+        #190a28,
+        #2b1040,
+        #14091e
+      );
+
+      border: 1px solid #a855f7;
+      border-radius: 25px;
+
+      box-shadow:
+        0 0 20px rgba(168, 85, 247, 0.5),
+        0 0 50px rgba(126, 34, 206, 0.25);
+
+      transform: scale(0.7);
+      transition: transform 0.5s ease;
+
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    #romantic-popup.active .romantic-card {
+      transform: scale(1);
+    }
+
+
+    /* TOMBOL CLOSE */
+
+    .romantic-close {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+
+      border: none;
+      background: transparent;
+
+      color: #d8b4fe;
+      font-size: 25px;
+
+      cursor: pointer;
+    }
+
+
+    /* DEKORASI */
+
+    .romantic-flower {
+      font-size: 55px;
+      margin-bottom: 15px;
+
+      animation: flowerFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes flowerFloat {
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+
+    /* JUDUL */
+
+    .romantic-title {
+      color: #e6baff;
+      font-size: 23px;
+      margin-bottom: 15px;
+
+      text-shadow: 0 0 15px #a855f7;
+    }
+
+
+    /* ISI PESAN */
+
+    .romantic-text {
+      color: #eee0ff;
+      font-size: 15px;
+      line-height: 1.8;
+
+      min-height: 100px;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      padding: 5px;
+    }
+
+
+    /* TOMBOL BERIKUTNYA */
+
+    .romantic-next {
+      margin-top: 20px;
+
+      padding: 12px 28px;
+
+      border: none;
+      border-radius: 30px;
+
+      background: linear-gradient(
+        90deg,
+        #8b32c9,
+        #d17bff
+      );
+
+      color: white;
+      font-size: 14px;
+
+      cursor: pointer;
+
+      transition: 0.3s;
+    }
+
+    .romantic-next:hover {
+      transform: scale(1.08);
+
+      box-shadow:
+        0 0 15px #c77dff,
+        0 0 30px #8b32c9;
+    }
+
+
+    /* NOMOR HALAMAN */
+
+    .romantic-page {
+      margin-top: 15px;
+      color: #b98bd8;
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+
+    /* ANIMASI PERGANTIAN PESAN */
+
+    .romantic-content {
+      animation: romanticAppear 0.6s ease;
+    }
+
+    @keyframes romanticAppear {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+  </style>
+</head>
+
+<body class="not-loaded">
+
+  <!-- HALAMAN PEMBUKA -->
+
+  <div id="intro">
+
+    <div class="jennifer-light">
+      <span>J</span>
+      <span>E</span>
+      <span>N</span>
+      <span>N</span>
+      <span>I</span>
+      <span>F</span>
+      <span>E</span>
+      <span>R</span>
+    </div>
+
+    <p class="description">
+      Aku punya sesuatu yang spesial buat kamu ✨
+    </p>
+
+    <button onclick="startBloom()">
+      Klik di sini 🌸
+    </button>
+
+  </div>
+
+  <!-- CANVAS PARTIKEL -->
+
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- PESAN -->
+
+  <div id="message">
+    <h2>Bunga khusus buat kamu 💙</h2>
+    <p>ini special buat wanita bingungku yaitu adalah kamu😁😘</p>
+  </div>
+
+  <!-- WADAH BUNGA -->
+
+  <div id="flower-container"></div>
+
+
+  <!-- ==================================
+       TAMBAHAN BARU: TOMBOL KEJUTAN
+  ================================== -->
+
+  <button id="surprise-trigger" onclick="openRomanticPopup()">
+    Ada satu hal lagi untukmu 💌
+  </button>
+
+
+  <!-- ==================================
+       TAMBAHAN BARU: ROMANTIC POPUP
+  ================================== -->
+
+  <div id="romantic-popup">
+
+    <div class="romantic-card">
+
+      <button class="romantic-close" onclick="closeRomanticPopup()">
+        ×
+      </button>
+
+      <div class="romantic-content" id="romantic-content">
+
+        <div class="romantic-flower" id="romantic-flower">
+          🌷
+        </div>
+
+        <h2 class="romantic-title" id="romantic-title">
+          A Little Surprise
+        </h2>
+
+        <p class="romantic-text" id="romantic-text">
+          Ada sesuatu yang ingin aku sampaikan kepadamu...
+        </p>
+
+        <button class="romantic-next" id="romantic-next"
+          onclick="nextRomanticMessage()">
+          Buka Pesan 💌
+        </button>
+
+        <div class="romantic-page" id="romantic-page">
+          01 / 06
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- JAVASCRIPT BUNGA -->
+  <script src="https://rerofya.github.io/resources/flower.js"></script>
+
+  <script>
+
+    // =========================
+    // MEMULAI ANIMASI
+    // =========================
+
+    window.onload = () => {
+      document.body.classList.add('not-loaded');
+    };
+
+    let particlesStarted = false;
+
+    function startBloom() {
+
+      const intro = document.getElementById('intro');
+      const message = document.getElementById('message');
+
+      intro.style.opacity = '0';
+
+      setTimeout(() => {
+
+        intro.style.display = 'none';
+
+        // MULAI BUNGA
+        document.body.classList.remove('not-loaded');
+
+        // MUNCULKAN PESAN
+        message.classList.add('show');
+
+        // MULAI PARTIKEL
+        if (!particlesStarted) {
+          particlesStarted = true;
+          initParticles();
+        }
+
+      }, 600);
+    }
+
+
+    // =========================
+    // PARTIKEL LOVE
+    // =========================
+
+    function initParticles() {
+
+      const canvas = document.getElementById('particle-canvas');
+      const ctx = canvas.getContext('2d');
+
+      function resizeCanvas() {
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        canvas.width = window.innerWidth * dpr;
+        canvas.height = window.innerHeight * dpr;
+
+        canvas.style.width = window.innerWidth + 'px';
+        canvas.style.height = window.innerHeight + 'px';
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      resizeCanvas();
+
+      const particles = [];
+      const particleCount = 40;
+
+      const colors = [
+        '#ffffff',
+        '#ff6b8b',
+        '#00fffa',
+        '#ffd166',
+        '#c77dff',
+        '#72efdd',
+        '#ff9ebb'
+      ];
+
+      class HeartParticle {
+
+        constructor() {
+          this.reset(true);
+        }
+
+        reset(initial = false) {
+
+          this.x = Math.random() * window.innerWidth;
+
+          this.y = initial
+            ? Math.random() * window.innerHeight
+            : window.innerHeight + 20;
+
+          this.size = Math.random() * 3 + 11;
+          this.speedY = Math.random() * 1.1 + 0.4;
+          this.speedX = (Math.random() - 0.5) * 0.7;
+
+          this.color = colors[
+            Math.floor(Math.random() * colors.length)
+          ];
+
+          this.alpha = Math.random() * 0.65 + 0.35;
+          this.pulseSpeed = Math.random() * 0.02 + 0.01;
+          this.rotation = (Math.random() - 0.5) * 0.35;
+        }
+
+        update() {
+
+          this.y -= this.speedY;
+
+          this.x += Math.sin(this.y * 0.015) * 0.6 + this.speedX;
+
+          this.alpha += this.pulseSpeed;
+
+          if (this.alpha > 1 || this.alpha < 0.3) {
+            this.pulseSpeed = -this.pulseSpeed;
+          }
+
+          if (this.y < -25) {
+            this.reset();
+          }
+        }
+
+        draw() {
+
+          ctx.save();
+
+          ctx.translate(this.x, this.y);
+          ctx.rotate(this.rotation);
+
+          ctx.globalAlpha = Math.max(
+            0,
+            Math.min(1, this.alpha)
+          );
+
+          ctx.fillStyle = this.color;
+          ctx.shadowBlur = 10;
+          ctx.shadowColor = this.color;
+
+          const s = this.size;
+
+          ctx.beginPath();
+
+          ctx.moveTo(0, -s * 0.25);
+
+          ctx.bezierCurveTo(
+            -s * 0.55, -s * 0.75,
+            -s * 1.1, -s * 0.05,
+            0, s * 0.65
+          );
+
+          ctx.bezierCurveTo(
+            s * 1.1, -s * 0.05,
+            s * 0.55, -s * 0.75,
+            0, -s * 0.25
+          );
+
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.restore();
+        }
+      }
+
+      // MEMBUAT PARTIKEL
+
+      for (let i = 0; i < particleCount; i++) {
+        particles.push(new HeartParticle());
+      }
+
+      // ANIMASI PARTIKEL
+
+      function animate() {
+
+        ctx.clearRect(
+          0,
+          0,
+          window.innerWidth,
+          window.innerHeight
+        );
+
+        particles.forEach(p => {
+          p.update();
+          p.draw();
+        });
+
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+
+      window.addEventListener('resize', resizeCanvas);
+
+    }
+
+  </script>
+
+
+  <!-- ==================================
+       TAMBAHAN BARU: JAVASCRIPT POPUP
+  ================================== -->
+
+  <script>
+
+    // PESAN ROMANTIS
+
+    const romanticMessages = [
+
+      {
+        flower: "🌷",
+        title: "A Little Surprise",
+        text: "Ada sesuatu yang ingin aku sampaikan kepadamu..."
+      },
+
+      {
+        flower: "💜",
+        title: "You Are Special",
+        text: "Di antara banyak hal yang terjadi setiap hari, kehadiranmu menjadi salah satu hal yang membuat semuanya terasa lebih berarti."
+      },
+
+      {
+        flower: "🌸",
+        title: "A Small Reminder",
+        text: "Jangan pernah merasa bahwa dirimu tidak berarti. Kamu punya tempat istimewa dalam cerita seseorang."
+      },
+
+      {
+        flower: "✨",
+        title: "Thank You",
+        text: "Terima kasih sudah hadir, sudah bertahan, dan sudah menjadi dirimu sendiri."
+      },
+
+      {
+        flower: "❤️",
+        title: "One Last Thing",
+        text: "If I could choose one thing to keep, I would choose the beautiful memories we create together."
+      },
+
+      {
+        flower: "💐",
+        title: "For You",
+        text: "No matter how dark the sky becomes, I hope you always find a little light. You deserve happiness. 💜"
+      }
+
+    ];
+
+
+    let currentRomanticMessage = 0;
+
+
+    // MEMUNCULKAN TOMBOL SETELAH BUNGA DIMULAI
+
+    const introObserver = new MutationObserver(() => {
+
+      const intro = document.getElementById('intro');
+
+      if (intro.style.display === 'none') {
+
+        setTimeout(() => {
+
+          document
+            .getElementById('surprise-trigger')
+            .classList.add('visible');
+
+        }, 5000);
+
+        introObserver.disconnect();
+      }
+
+    });
+
+    introObserver.observe(
+      document.getElementById('intro'),
+      {
+        attributes: true,
+        attributeFilter: ['style']
+      }
+    );
+
+
+    // MEMBUKA POPUP
+
+    function openRomanticPopup() {
+
+      document
+        .getElementById('romantic-popup')
+        .classList.add('active');
+
+    }
+
+
+    // MENUTUP POPUP
+
+    function closeRomanticPopup() {
+
+      document
+        .getElementById('romantic-popup')
+        .classList.remove('active');
+
+    }
+
+
+    // BERPINDAH KE PESAN SELANJUTNYA
+
+    function nextRomanticMessage() {
+
+      currentRomanticMessage++;
+
+      const flower = document.getElementById('romantic-flower');
+      const title = document.getElementById('romantic-title');
+      const text = document.getElementById('romantic-text');
+      const next = document.getElementById('romantic-next');
+      const page = document.getElementById('romantic-page');
+
+      const content = document.getElementById('romantic-content');
+
+
+      // HALAMAN TERAKHIR
+
+      if (currentRomanticMessage >= romanticMessages.length) {
+
+        flower.textContent = "💜";
+
+        title.textContent = "The End";
+
+        text.textContent =
+          "That's all for now. Just remember, you are appreciated. 💜";
+
+        next.style.display = "none";
+
+        page.textContent = "END";
+
+        return;
+      }
+
+
+      // MENGAMBIL DATA PESAN
+
+      const data = romanticMessages[currentRomanticMessage];
+
+
+      flower.textContent = data.flower;
+      title.textContent = data.title;
+      text.textContent = data.text;
+
+      page.textContent =
+        String(currentRomanticMessage + 1).padStart(2, '0')
+        + " / 06";
+
+
+      // MENGULANG ANIMASI
+
+      content.style.animation = 'none';
+
+      void content.offsetWidth;
+
+      content.style.animation =
+        'romanticAppear 0.6s ease';
+
+    }
+
+
+    // MENUTUP POPUP JIKA KLIK DI LUAR KOTAK
+
+    document
+      .getElementById('romantic-popup')
+      .addEventListener('click', function(event) {
+
+        if (event.target === this) {
+          closeRomanticPopup();
+        }
+
+      });
+
+  </script>
+
+</body>
+</html>
